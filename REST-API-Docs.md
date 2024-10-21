@@ -1,7 +1,7 @@
 # REST API 문서
 
 ## 1. API 기본 정보
-- **Base URL:** `https://api.example.com/v1`
+- **Base URL:** `https://jeommechu.com`
 - **Authentication:** Bearer Token (JWT)
 
 ## 2. 엔드포인트
