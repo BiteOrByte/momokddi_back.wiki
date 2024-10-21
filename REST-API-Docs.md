@@ -8,22 +8,21 @@
 
 | 메서드 | 엔드포인트     | 설명                | 요청 예시                               |
 |--------|----------------|---------------------|----------------------------------------|
-| GET    | `/users`       | 사용자 목록 조회     | `GET /users?page=1&limit=5`          |
-| POST   | `/users`       | 사용자 생성         | `POST /users`<br>Request Body:<br>{ "name": "John Doe", "email": "john@example.com", "password": "password123" } |
+| GET    | `/user`       | 사용자 조회     | `GET /users`          |
+| POST   | `/user`       | 사용자 생성         | `POST /users`<br>Request Body:<br>{ "name": "John Doe", "email": "john@example.com", "password": "password123" } |
 
 
 ## 3. 요청 및 응답
 
-### 3.1 GET /users
+### 3.1 GET /user
 - **Headers:** `Authorization: Bearer {token}`
-- **Query Parameters:** `page`, `limit`
+- **Query Parameters:** 
 
 #### Example Response (200 OK)
 ```json
 {
   "data": [
-    { "id": 1, "name": "John Doe", "email": "john@example.com" },
-    { "id": 2, "name": "Jane Doe", "email": "jane@example.com" }
+    { "name": "BiteOrByte" }
   ]
 }
 ```
@@ -34,7 +33,7 @@
 | 401    | 인증 실패             | `{"error": "Unauthorized"}`        |
 | 400    | 잘못된 요청           | `{"error": "Bad Request"}`         |
 
-### 3.2 POST /users
+### 3.2 POST /user
 - **Headers:** `Content-Type: application/json`, `Authorization: Bearer {token}`
 - **Request Body:**
   - `name` (string, required)
@@ -44,9 +43,8 @@
 #### Example Response (201 Created)
 ```json
 {
-  "id": 1,
-  "name": "John Doe",
-  "email": "john@example.com"
+  "name": "안세연",
+  "kakaoId": "sy@kakao.com"
 }
 ```
 
@@ -55,6 +53,50 @@
 |--------|------------------------|-------------------------------------|
 | 400    | 필수 필드 누락        | `{"error": "Name, email required"}`|
 | 409    | 이메일 중복           | `{"error": "Email already exists"}`|
+
+
+### 3.3 PUT /user
+- **Headers:** `Content-Type: application/json`, `Authorization: Bearer {token}`
+- **Request Body:**
+  - `name` (string, required)
+
+#### Example Response (200 OK)
+```json
+{
+  "data": [
+    { "name": "계속먹는개발자들" }
+  ]
+}
+```
+
+#### Error Responses
+| 코드   | 설명                   | 예시 메시지                          |
+|--------|------------------------|-------------------------------------|
+| 401    | 인증 실패             | `{"error": "Unauthorized"}`        |
+| 400    | 잘못된 요청           | `{"error": "Bad Request"}`         |
+| 400    | 필수 필드 누락        | `{"error": "Name, email required"}`|
+
+
+### 3.4 DELETE /user
+- **Headers:** `Content-Type: application/json`, `Authorization: Bearer {token}`
+- **Request Body:**
+  - `name` (string, required)
+
+#### Example Response (200 OK)
+```json
+{
+  "data": [
+    {}
+  ]
+}
+```
+
+#### Error Responses
+| 코드   | 설명                   | 예시 메시지                          |
+|--------|------------------------|-------------------------------------|
+| 401    | 인증 실패             | `{"error": "Unauthorized"}`        |
+| 400    | 잘못된 요청           | `{"error": "Bad Request"}`         |
+| 400    | 필수 필드 누락        | `{"error": "Name, email required"}`|
 
 ## 4. 인증 정보
 모든 요청은 Bearer Token을 사용하여 인증됩니다.
