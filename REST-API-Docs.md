@@ -98,6 +98,27 @@
 | 400    | 잘못된 요청           | `{"error": "Bad Request"}`         |
 | 400    | 필수 필드 누락        | `{"error": "Name, email required"}`|
 
+
+### 3.5 GET /food
+- **Headers:** `Authorization: Bearer {token}`
+- **Query Parameters:** 
+
+#### Example Response (200 OK)
+```json
+{
+  "data": [
+    { "name": "자장면" }
+  ]
+}
+```
+
+#### Error Responses
+| 코드   | 설명                   | 예시 메시지                          |
+|--------|------------------------|-------------------------------------|
+| 401    | 인증 실패             | `{"error": "Unauthorized"}`        |
+| 400    | 잘못된 요청           | `{"error": "Bad Request"}`         |
+
+
 ## 4. 인증 정보
 모든 요청은 Bearer Token을 사용하여 인증됩니다.
 - **Headers:** `Authorization: Bearer {token}`
