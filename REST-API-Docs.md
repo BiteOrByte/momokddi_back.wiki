@@ -10,8 +10,8 @@
 |--------|----------------|---------------------|----------------------------------------|
 | GET    | `/user`       | 사용자 조회     | `GET /user`          |
 | POST   | `/user`       | 사용자 생성         | `POST /user`<br>Request Body:<br>{ "name": "점메추", "email": "asy@kakao.com", "password": "password123" } |
-| PUT    | `/user`       | 사용자 닉네임 수정     | `PUT /user`<br>Request Body:<br>{ "name": "점메추" }          |
-| DELETE    | `/user`       | 사용자 탈퇴     | `DELETE /user`<br>Request Body:<br>{ "name": "점메추" }          |
+| PUT    | `/user`       | 사용자 닉네임 수정     | `PUT /user`  Request Body : { "name": "점메추" }          |
+| DELETE    | `/user`       | 사용자 탈퇴     | `DELETE /user`  Request Body : { "name": "점메추" }          |
 | GET    | `/food`       | 음식 조회     | `GET /food`          |
 
 ## 3. 요청 및 응답
