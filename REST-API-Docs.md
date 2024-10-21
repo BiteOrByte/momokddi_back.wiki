@@ -23,6 +23,7 @@
 #### Example Response (200 OK)
 ```json
 {
+  "status": 200,
   "data": [
     { "name": "BiteOrByte" }
   ]
@@ -46,9 +47,10 @@
   - `email` (string, required)
   - `password` (string, required)
 
-#### Example Response (201 Created)
+#### Example Response (200 ok)
 ```json
 {
+  "status": 200,
   "name": "점메추",
   "kakaoId": "asy@kakao.com"
 }
@@ -73,6 +75,7 @@
 #### Example Response (200 OK)
 ```json
 {
+  "status": 200,
   "data": [
     { "name": "계속먹는개발자들" }
   ]
@@ -99,6 +102,7 @@
 #### Example Response (200 OK)
 ```json
 {
+  "status": 200,
   "data": [
     {}
   ]
@@ -124,6 +128,7 @@
 #### Example Response (200 OK)
 ```json
 {
+  "status": 200,
   "data": [
     { "name": "자장면" }
   ]
