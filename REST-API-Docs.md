@@ -32,8 +32,12 @@
 #### Error Responses
 | 코드   | 설명                   | 예시 메시지                          |
 |--------|------------------------|-------------------------------------|
-| 401    | 인증 실패             | `{"error": "Unauthorized"}`        |
 | 400    | 잘못된 요청           | `{"error": "Bad Request"}`         |
+| 401    | 인증 실패             | `{"error": "Unauthorized"}`        |
+| 403    | 수행 권한 없음           | `{"error": "Forbidden"}`         |
+| 404    | 잘못된 페이지           | `{"error": "Not Found"}`         |
+| 500    | 서버 내부 문제 발생           | `{"error": "Server Error"}`         |
+| 502    | 게이트웨이 문제 발생           | `{"error": "Bad Gateway"}`         |
 
 ### 3.2 POST /user
 - **Headers:** `Content-Type: application/json`, `Authorization: Bearer {token}`
@@ -55,6 +59,10 @@
 |--------|------------------------|-------------------------------------|
 | 400    | 필수 필드 누락        | `{"error": "Name, email required"}`|
 | 409    | 이메일 중복           | `{"error": "Email already exists"}`|
+| 403    | 수행 권한 없음           | `{"error": "Forbidden"}`         |
+| 404    | 잘못된 페이지           | `{"error": "Not Found"}`         |
+| 500    | 서버 내부 문제 발생           | `{"error": "Server Error"}`         |
+| 502    | 게이트웨이 문제 발생           | `{"error": "Bad Gateway"}`         |
 
 
 ### 3.3 PUT /user
@@ -77,6 +85,10 @@
 | 401    | 인증 실패             | `{"error": "Unauthorized"}`        |
 | 400    | 잘못된 요청           | `{"error": "Bad Request"}`         |
 | 400    | 필수 필드 누락        | `{"error": "Name, email required"}`|
+| 403    | 수행 권한 없음           | `{"error": "Forbidden"}`         |
+| 404    | 잘못된 페이지           | `{"error": "Not Found"}`         |
+| 500    | 서버 내부 문제 발생           | `{"error": "Server Error"}`         |
+| 502    | 게이트웨이 문제 발생           | `{"error": "Bad Gateway"}`         |
 
 
 ### 3.4 DELETE /user
@@ -99,6 +111,10 @@
 | 401    | 인증 실패             | `{"error": "Unauthorized"}`        |
 | 400    | 잘못된 요청           | `{"error": "Bad Request"}`         |
 | 400    | 필수 필드 누락        | `{"error": "Name, email required"}`|
+| 403    | 수행 권한 없음           | `{"error": "Forbidden"}`         |
+| 404    | 잘못된 페이지           | `{"error": "Not Found"}`         |
+| 500    | 서버 내부 문제 발생           | `{"error": "Server Error"}`         |
+| 502    | 게이트웨이 문제 발생           | `{"error": "Bad Gateway"}`         |
 
 
 ### 3.5 GET /food
@@ -119,6 +135,10 @@
 |--------|------------------------|-------------------------------------|
 | 401    | 인증 실패             | `{"error": "Unauthorized"}`        |
 | 400    | 잘못된 요청           | `{"error": "Bad Request"}`         |
+| 403    | 수행 권한 없음           | `{"error": "Forbidden"}`         |
+| 404    | 잘못된 페이지           | `{"error": "Not Found"}`         |
+| 500    | 서버 내부 문제 발생           | `{"error": "Server Error"}`         |
+| 502    | 게이트웨이 문제 발생           | `{"error": "Bad Gateway"}`         |
 
 
 ## 4. 인증 정보
